@@ -1,0 +1,72 @@
+:root { --bg: #0f1013; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+
+.app {
+  min-height: 100vh;
+  /* Georgia thieu nhieu dau tieng Viet (ả, ữ, ậ, ọ, ư...) nen chu bi nhay font
+     giua chung; Cambria / Palatino Linotype phu du dau va van la serif doc sach. */
+  font-family: 'Iowan Old Style', Cambria, 'Palatino Linotype', Palatino,
+    Georgia, 'Times New Roman', serif;
+  color: #eee;
+  background:
+    radial-gradient(60% 40% at 15% 10%, rgba(255, 105, 150, 0.55) 0%, transparent 70%),
+    radial-gradient(50% 40% at 90% 30%, rgba(90, 120, 255, 0.5) 0%, transparent 70%),
+    radial-gradient(60% 50% at 30% 90%, rgba(170, 90, 255, 0.5) 0%, transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 70px 20px 300px; /* chua cho cho input + tab bar */
+}
+
+.msg { font-size: 19px; line-height: 1.55; margin: 0 0 22px; }
+.msg.user {
+  margin-left: auto;
+  width: fit-content;
+  max-width: 85%;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+}
+.page-title { font-size: 34px; margin-top: 40px; }
+
+.glass-slider {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+/* ---- Progressive blur ---- */
+.blur-zone {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.blur-zone.tall { height: 270px; }
+.blur-zone.short { height: 150px; }
+
+.blur { position: absolute; inset: 0; }
+.b1 {
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to top, #000 0%, #000 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 60%, transparent 100%);
+}
+.b2 {
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 80%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 80%);
+}
+.b3 {
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 60%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 20%, transparent 60%);
+}
+.blur-tint {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15, 16, 19, 0.62), transparent);
+}

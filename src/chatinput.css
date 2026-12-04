@@ -1,0 +1,28 @@
+.input-wrap {
+  position: fixed; bottom: 116px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(calc(100% - 32px), 680px);
+  height: 68px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+}
+.input-row {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: 8px; padding: 8px;
+}
+.input-row input {
+  flex: 1; min-width: 0; border: none; outline: none;
+  background: transparent; padding-left: 6px;
+  font-size: 20px; color: #fff; font-family: inherit;
+}
+.input-row input::placeholder { color: rgba(255, 255, 255, 0.55); }
+
+.circle {
+  flex-shrink: 0; width: 52px; height: 52px;
+  border-radius: 50%; border: none;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+.circle:active { transform: scale(0.86); }
+.circle.dark { background: #fff; color: #111; }

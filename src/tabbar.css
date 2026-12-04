@@ -1,0 +1,87 @@
+.glass {
+  position: absolute; inset: 0;
+  overflow: hidden; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.glass.fallback {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+}
+.glass-spec { position: absolute; inset: 0; background-size: 100% 100%; }
+
+.tb {
+  --accent: #3b9dff;
+  position: fixed; bottom: 28px; left: calc(50% - 166px);
+  z-index: 7; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.tb:active { cursor: grabbing; }
+/* Vien sang mong tren mat kinh cho bar co do day */
+.tb .glass {
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.glow {
+  position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+  background: radial-gradient(150px circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 255, 255, 0.25), transparent 70%);
+}
+
+.tabs { position: absolute; inset: 6px; display: flex; pointer-events: none; }
+.tab {
+  width: 80px; height: 62px; flex: none;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px;
+  color: #fff; font-size: 10.5px; font-weight: 600; letter-spacing: 0.015em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.18s ease;
+}
+.tab svg {
+  shape-rendering: geometricPrecision; opacity: 0.95;
+  transition: opacity 0.22s ease;
+}
+.tab span { opacity: 0.8; transition: opacity 0.22s ease; }
+/* Tab dang nam duoi vien chon: an ban trang de icon xanh khong bi chong nhau */
+.tab.hidden { opacity: 0; }
+
+.pill-frame {
+  position: absolute; inset: 0;
+  border-radius: 999px;
+  overflow: hidden; pointer-events: none;
+}
+.pill-wrap {
+  position: absolute; left: 3px; top: 6px;
+  width: 86px; height: 62px;
+  pointer-events: none; will-change: transform;
+}
+.pill-fill {
+  position: absolute; inset: 0; border-radius: 31px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.17) 46%,
+    rgba(255, 255, 255, 0.21) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.pill-clip {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 31px;
+  z-index: 1; /* icon/nhan cua tab dang chon nam TREN thau kinh, khong bi nhoe */
+}
+.counter { position: absolute; inset: 0; }
+.tabs.acc { inset: auto; left: 0; top: 0; }
+.acc .tab { color: var(--accent); text-shadow: none; }
+.acc .tab svg { filter: none; opacity: 1; }
+.acc .tab span { opacity: 1; color: #fff; }
+.acc .home, .acc .library { fill: currentColor; }
+.acc .radio { stroke-width: 2.9; }
+.acc .search { stroke-width: 3.1; }
+.pill-wrap .glass { box-shadow: none; z-index: 0; }
